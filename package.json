@@ -1,0 +1,9 @@
+{
+  "name": "glind-autotab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "skript": "node scripts/skript.mjs"
+  }
+}
