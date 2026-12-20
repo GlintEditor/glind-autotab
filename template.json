@@ -1,0 +1,28 @@
+{
+  "name": "MyAddon",
+  "addon": "MyAddon",
+  "version": "1.0",
+  "description": "Mana for players",
+  "events": [
+    { "name": "Mana change", "patterns": ["on mana change"], "values": ["player", "number"] }
+  ],
+  "effects": [
+    "restore [the] mana of %players% [by %number%]",
+    {
+      "name": "Use mana",
+      "patterns": ["(use|drain) %number% mana from %players%"],
+      "description": "Takes mana away from a player.",
+      "example": "use 5 mana from player"
+    }
+  ],
+  "conditions": ["%player% (has|have) enough mana"],
+  "expressions": [
+    { "name": "Mana", "patterns": ["[the] mana of %players%", "%players%'[s] mana"], "returns": "number" }
+  ],
+  "types": [
+    { "name": "mana type", "values": ["fire", "water", "earth"] }
+  ],
+  "snippets": [
+    { "label": "manacommand", "description": "Command that restores mana", "insert": ["command /${1:mana}:", "\ttrigger:", "\t\trestore mana of player"] }
+  ]
+}
